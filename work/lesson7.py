@@ -90,11 +90,11 @@ def start_task2():
                 'mask': mask_bool,
             }
 
-        for name, data in largest_plants.items():
-            res = np.full_like(img, 255)
-            mask = data['mask']
-            res[mask] = img[mask]
-            cv2.imshow(f'plan: {name}', res)
+    for name, data in largest_plants.items():
+        res = np.full_like(img, 255)
+        mask = data['mask']
+        res[mask] = img[mask]
+        cv2.imshow(f'plan: {name}', res)
 
     cv2.waitKey(0)
     cv2.destroyAllWindows()
