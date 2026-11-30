@@ -173,7 +173,7 @@ def counter_squats(img, right_y, control_y, counter_values):
     if right_y < control_y and is_squatting:
         total_squats += 1
 
-    is_squatting = right_y > control_y
+    is_squatting = right_y < control_y
 
     cv2.putText(
         img,

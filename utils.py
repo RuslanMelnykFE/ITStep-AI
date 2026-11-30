@@ -182,10 +182,15 @@ def show_cards(img, cnts):
 
 import numpy as np
 
-def get_angle(x1, y1, x2, y2, x3, y3):
-    a = np.array([x1, y1])
-    b = np.array([x2, y2])
-    c = np.array([x3, y3])
+# def get_angle(x1, y1, x2, y2, x3, y3):
+#     a = np.array([x1, y1])
+#     b = np.array([x2, y2])
+#     c = np.array([x3, y3])
+
+def get_angle(coords):
+    a = np.array(coords[0])
+    b = np.array(coords[1])
+    c = np.array(coords[2])
 
     ab = a - b
     cb = c - b
