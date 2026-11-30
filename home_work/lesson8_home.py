@@ -67,6 +67,25 @@ def show_keypoint(img, xy_keypoint, color):
         thickness = -1
     )
 
+def show_ellipse(img, coords_keypoints, angle):
+    x, y = coords_keypoints[1]
+    show_text(img, f'{angle}', x - 130, y + 15)
+    cv2.ellipse(
+        img,
+        (x - 15, y),
+        (40, 40),
+        0,
+        95,
+       int(angle) + 90,
+        (0, 255, 255),
+        -1
+    )
+
+
+def show_lines(img, coords_keypoints):
+    cv2.line(img, coords_keypoints[0], coords_keypoints[1], (255, 255, 0), 3)
+    cv2.line(img, coords_keypoints[1], coords_keypoints[2], (255, 255, 0), 3)
+
 
 def show_keypoints(img, coords_keypoints):
     colors = [(255, 0, 0), (0, 0, 255), (0, 255, 0)]
@@ -75,25 +94,31 @@ def show_keypoints(img, coords_keypoints):
         show_keypoint(img, xy, colors[idx])
 
 
-def show_text(img, text, y):
+def show_text(img, text, x, y):
     cv2.putText(
         img,
         text,
-        (10, y),
+        (x, y),
         cv2.FONT_HERSHEY_SIMPLEX,
-        0.8,
+        1,
         (255, 255, 0)
     )
 
 
-def get_total_squats(angel, total_squats, is_squatting):
+def show_info_angle(img, coords_keypoints, angle):
+    show_keypoints(img, coords_keypoints)
+    show_ellipse(img, coords_keypoints, angle)
+    show_lines(img, coords_keypoints)
+
+
+def get_total_squats(angle, total_squats, is_squatting):
     upper_limit = 170
     bottom_limit = 60
 
-    if angel < bottom_limit and not is_squatting:
+    if angle < bottom_limit and not is_squatting:
         is_squatting = True
 
-    if angel > upper_limit and is_squatting:
+    if angle > upper_limit and is_squatting:
         total_squats += 1
         is_squatting = False
 
@@ -113,12 +138,11 @@ def start_video(path):
 
         xy = get_xy(frame)
         control_keypoints = get_control_keypoints(xy)
-        angel = int(get_angle(control_keypoints))
-        total_squats, is_squatting = get_total_squats(angel, total_squats, is_squatting)
+        angle = int(get_angle(control_keypoints))
+        total_squats, is_squatting = get_total_squats(angle, total_squats, is_squatting)
 
-        show_keypoints(frame, control_keypoints)
-        show_text(frame, f'Leg flexion angle: {angel}', 30)
-        show_text(frame, f'Number of squats: {total_squats}', 60)
+        show_info_angle(frame, control_keypoints, angle)
+        show_text(frame, f'Number of squats: {total_squats}', 10,60)
 
         cv2.imshow('result', frame)
 
