@@ -127,8 +127,6 @@ def start_task3():
         human_message = input('Задайте питання актору Джоні Депу: ')
         history = ''
 
-        human_messages.append(human_message)
-
         for old_human_message, old_ai_response in zip(human_messages, ai_responses):
             history += f'\nHuman: {old_human_message} \nAI: {old_ai_response}'
 
