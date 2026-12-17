@@ -118,3 +118,5 @@ def start_bot():
 
         print(f'Відповідь: \n{content}')
 
+
+start_bot()
