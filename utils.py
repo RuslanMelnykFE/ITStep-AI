@@ -25,7 +25,7 @@ def get_agent(llm, tools):
     )
 
 
-def get_searcher():
+def get_searcher(type_value: str = 'search'):
     serper_api_key = os.getenv("SERPER_API_KEY")
 
-    return GoogleSerperAPIWrapper(serper_api_key=serper_api_key)
+    return GoogleSerperAPIWrapper(serper_api_key=serper_api_key, type=type_value)
